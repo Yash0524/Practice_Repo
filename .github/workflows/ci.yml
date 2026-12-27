@@ -1,0 +1,12 @@
+name: CI
+on: [push]                        # run on every push or web commit
+jobs:
+  test:
+    runs-on: ubuntu-latest        # the runner
+    steps:
+      - uses: actions/checkout@v4       # fetch your code
+      - uses: actions/setup-python@v5   # install Python
+        with:
+          python-version: "3.12"
+      - run: pip install pytest         # install a dependency
+      - run: python -m pytest           # run the tests
